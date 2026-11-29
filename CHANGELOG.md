@@ -1,5 +1,26 @@
 # Changements
 
+## 1.2.0b7 — Une carte maison plus simple
+
+### Améliorations
+- **Le mode du thermostat se voit sur la carte maison.** Chaque pièce dit son mode : « poêle · hors gel », « poêle · boost · flamme 3 », « confort · chauffe », « éco ».
+- **Le bilan de la carte maison en quatre tuiles, chaque chiffre une seule fois** : Énergie, Coût, Murs et fenêtres (ce que la maison perd, et en combien de temps elle perd 1 °C sans chauffage), Chauffe pour rien (les heures au-dessus de la consigne). L’inertie n’est plus répétée plus bas.
+- **Chaque pièce en mots, plus en pourcentage.** Les « 100 % » disaient seulement que la pièce n’était jamais trop froide, même très au-dessus de sa consigne. Chaque pièce dit maintenant « trop froid 1 h par jour, surtout le matin », « trop chaud 10 h par jour » ou « à sa consigne ». Sous la note, une phrase : ce qui va et ce qui ne va pas.
+- **Des conseils plus clairs.** Pour la pièce du poêle trop chaude : le poêle chauffe tant que sa propre sonde n’a pas atteint la température réglée dans le poêle ; la baisser d’un ou deux degrés l’arrête plus tôt.
+- **Le coût du jour dans la troisième tuile** en haut de la carte (et ce que le poêle a fait gagner) ; la section « Aujourd’hui » disparaît. « À froid égal » rejoint « Votre maison en chiffres », repliée.
+- **L’appui court et l’appui long se choisissent**, comme sur la carte de Hestia Weather, sur la carte maison, la carte du poêle et la carte d’une pièce (Fonctionnalités) : déplier la carte, ouvrir la fenêtre du thermostat, ouvrir sa page, passer en Boost et revenir au mode d’avant, ou rien. Par défaut, rien ne change pour l’appui court ; l’appui long ouvre la page dans l’onglet Chauffage.
+
+## 1.2.0b6 — Le poêle apprend ce qu’il chauffe
+
+### Nouveautés
+- **Hestia apprend ce que le poêle apporte à chaque pièce.** Chaque nuit, sur les 7 derniers jours, il compare la courbe de chaque pièce quand le poêle brûle et quand il est éteint, son radiateur arrêté. Il en tire ce que le poêle lui apporte (« beaucoup », « un peu », « pas en ce moment ») et l’écart où elle se tient d’habitude face à la pièce du poêle : la chaleur monte, l’étage se tient plus haut, une pièce loin du poêle plus bas. Une porte fermée se voit en quelques jours. Rien à cocher.
+- **La flamme pour les autres pièces se décide sur ce qu’elles peuvent attendre du poêle** : la consigne du poêle plus leur écart appris, et pas leur propre consigne (souvent en éco le jour). Chaque pièce compte selon ce que le poêle lui apporte, une heure en avance sur sa courbe : une pièce qui monte déjà n’en demande pas plus. En moyenne 0,5 °C de manque : flamme 3 ; 1,5 °C : flamme 4. Une pièce bien chauffée par le poêle qui dépasse de plus de 1 °C ce qu’elle peut attendre arrête la poussée. La pièce du poêle décide toujours en premier, avec son plafond.
+- **Un seul choix, dans Poêle › La flamme et la ventilation : « Le poêle chauffe aussi les autres pièces » : Non, En suggestion, Oui.** « En suggestion » par défaut : Hestia dit dans le journal du poêle ce qu’il ferait, sans toucher à la flamme. Sur « Oui », il le fait, et la ventilation par Hestia monte d’un cran pour pousser la chaleur.
+- La page du poêle montre, pour chaque pièce, ce que le poêle lui apporte.
+
+### Améliorations
+- Les cases par pièce et les trois chiffres de la 1.2.0b3 quittent Poêle › Avancé.
+
 ## 1.2.0b5 — Le poêle ne s’arrête plus sur la température de la maison
 
 ### Corrections
